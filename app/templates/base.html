@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}College Notes{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="{{ url_for('main.index') }}" class="text-2xl font-bold text-indigo-600 flex items-center gap-2">
+                <i class="fas fa-graduation-cap"></i> CollegeNotes
+            </a>
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="{{ url_for('main.index') }}" class="hover:text-indigo-600">Home</a>
+                <a href="{{ url_for('main.search') }}" class="hover:text-indigo-600">Browse</a>
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('upload.upload') }}" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">Upload</a>
+                    {% if current_user.is_admin %}
+                        <a href="{{ url_for('admin.dashboard') }}" class="text-red-600 font-semibold">Admin</a>
+                    {% endif %}
+                    <span class="text-gray-500">Hi, {{ current_user.username }}</span>
+                    <a href="{{ url_for('auth.logout') }}" class="hover:text-red-500">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}" class="text-indigo-600 font-semibold">Login</a>
+                    <a href="{{ url_for('auth.register') }}" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-6 py-8 flex-grow">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="mb-6">
+                    {% for message in messages %}
+                        <div class="bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4 mb-2" role="alert">
+                            <p>{{ message }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="bg-gray-800 text-white py-8 mt-auto">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2024 College Notes. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
